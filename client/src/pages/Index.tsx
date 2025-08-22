@@ -17,6 +17,7 @@ import {
 import heroimage from "./../media/heroimage.jpg";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/ui/navbar";
+import Footer from "@/components/ui/footer";
 
 export default function Index() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
@@ -24,7 +25,7 @@ export default function Index() {
   return (
     <div className="min-h-screen bg-essence-beige font-inter">
       <Navbar />
-      
+
       {/* Hero Section */}
       <section className="relative h-[500px] md:h-[600px] overflow-hidden">
         <div
@@ -70,28 +71,17 @@ export default function Index() {
       </section>
 
       {/* Scrolling Banner */}
-      <div className="bg-gray-300 bg-opacity-80 py-4 overflow-hidden">
-        <div className="flex animate-scroll whitespace-nowrap">
-          {Array.from({ length: 10 }, (_, i) => (
+      <div className="bg-[#D3C8C8CC] py-4 overflow-hidden">
+        <div className="flex animate-scrollBanner whitespace-nowrap">
+          {Array.from({ length: 20 }, (_, i) => (
             <div key={i} className="flex-shrink-0 px-12">
-              <span className="text-essence-black font-medium">
+              <span className="text-black font-medium">
                 Free Shipping over 499
               </span>
             </div>
           ))}
         </div>
       </div>
-      <style>
-        {`
-          @keyframes scrollBanner {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-          }
-          .animate-scroll {
-            animation: scrollBanner 10s linear infinite;
-          }
-        `}
-      </style>
 
       {/* Product Categories */}
       <section className="py-16 bg-white">
@@ -530,135 +520,7 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-essence-lightGold py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {/* Brand */}
-            <div>
-              <h3 className="text-lg font-lora font-medium text-essence-black mb-4">
-                Essia
-              </h3>
-              <p className="text-essence-black opacity-60 text-sm leading-relaxed">
-                Transforming spaces through the art of luxury aromatherapy and
-                handcrafted candles.
-              </p>
-              <div className="flex space-x-4 mt-6">
-                <Instagram className="w-6 h-6 text-essence-black opacity-60 hover:opacity-100 cursor-pointer" />
-                <Twitter className="w-6 h-6 text-essence-black opacity-60 hover:opacity-100 cursor-pointer" />
-                <Facebook className="w-6 h-6 text-essence-black opacity-60 hover:opacity-100 cursor-pointer" />
-              </div>
-            </div>
-
-            {/* Quick Links */}
-            <div>
-              <h3 className="text-lg font-lora font-medium text-essence-black mb-4">
-                Quick Links
-              </h3>
-              <ul className="space-y-2 text-sm text-essence-black opacity-60">
-                <li>
-                  <a href="#" className="hover:opacity-100 transition-opacity">
-                    Candles
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:opacity-100 transition-opacity">
-                    Diffusers
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:opacity-100 transition-opacity">
-                    Essential Oils
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:opacity-100 transition-opacity">
-                    Gift Sets
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Support */}
-            <div>
-              <h3 className="text-lg font-lora font-medium text-essence-black mb-4">
-                Support
-              </h3>
-              <ul className="space-y-2 text-sm text-essence-black opacity-60">
-                <li>
-                  <a href="#" className="hover:opacity-100 transition-opacity">
-                    Contact Us
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:opacity-100 transition-opacity">
-                    Shipping Info
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:opacity-100 transition-opacity">
-                    Returns
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:opacity-100 transition-opacity">
-                    Care Guide
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:opacity-100 transition-opacity">
-                    FAQ
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Contact */}
-            <div>
-              <h3 className="text-lg font-lora font-medium text-essence-black mb-4">
-                Contact
-              </h3>
-              <div className="space-y-3 text-sm text-essence-black opacity-60">
-                <div className="flex items-center space-x-2">
-                  <Mail className="w-4 h-4" />
-                  <span>contact@essia.com</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Phone className="w-4 h-4" />
-                  <span>+91234567890</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <MapPin className="w-4 h-4" />
-                  <span>Bengaluru, India</span>
-                </div>
-              </div>
-
-              <div className="mt-6">
-                <h4 className="text-lg font-lora font-medium text-essence-black opacity-60 mb-2">
-                  Newsletter
-                </h4>
-                <div className="flex">
-                  <input
-                    type="email"
-                    placeholder="Your email"
-                    className="flex-1 px-3 py-2 text-xs border border-essence-primary border-opacity-50 rounded-l-lg focus:outline-none focus:border-essence-primary"
-                  />
-                  <button className="bg-essence-black text-white px-4 py-2 text-xs rounded-r-lg hover:bg-essence-primary transition-colors">
-                    Subscribe
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="border-t border-essence-black mt-12 pt-8 text-center">
-            <p className="text-essence-black text-sm">
-              ©2025 Essia. All rights reserved. Made with love for your
-              wellbeing.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

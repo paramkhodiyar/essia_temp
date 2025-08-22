@@ -1,6 +1,7 @@
 import React from 'react';
 import { Star, Clock, Search, ShoppingCart, User, Menu } from 'lucide-react';
 import Navbar from '@/components/ui/navbar';
+import Footer from '@/components/ui/footer';
 const Aesthetics = () => {
   const productCategories = [
     {
@@ -160,14 +161,17 @@ const Aesthetics = () => {
 
       {/* Scrolling Banner */}
       <div className="bg-[#D3C8C8CC] py-4 overflow-hidden">
-        <div className="flex animate-scroll whitespace-nowrap">
+        <div className="flex animate-scrollBanner whitespace-nowrap">
           {Array.from({ length: 20 }, (_, i) => (
             <div key={i} className="flex-shrink-0 px-12">
-              <span className="text-black font-medium">Free Shipping over 499</span>
+              <span className="text-black font-medium">
+                Free Shipping over 499
+              </span>
             </div>
           ))}
         </div>
       </div>
+      
 
       {/* Product Variety */}
       <section className="bg-white py-16">
@@ -373,41 +377,96 @@ const Aesthetics = () => {
       </section>
 
       {/* Customer Testimonials */}
-      <section className="bg-[#B88E2F]/50 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row items-start">
-            <div className="lg:w-1/4 mb-8 lg:mb-0">
-              <div className="text-8xl font-nunito font-bold text-black/50 leading-none mb-4">"</div>
-              <h2 className="text-xl font-playfair font-semibold text-[#1A1A1A]">
-                What our Customers say about us
-              </h2>
-            </div>
-            
-            <div className="lg:w-3/4 lg:pl-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 overflow-x-auto">
-                {testimonials.map((testimonial, index) => (
-                  <div key={index} className="bg-white rounded-lg p-6 shadow-lg min-w-[277px]">
-                    <p className="text-black mb-6 text-sm leading-relaxed">"{testimonial.text}"</p>
-                    <div className="flex items-center">
-                      <div className="w-10 h-10 bg-gray-300 rounded-full mr-4"></div>
-                      <div className="flex-1">
-                        <p className="text-black font-medium">{testimonial.name}</p>
-                        <p className="text-black/60 text-xs">{testimonial.role}</p>
-                      </div>
-                      <div className="flex space-x-1">
-                        {Array.from({ length: testimonial.rating }, (_, i) => (
-                          <Star key={i} className="w-4 h-4 fill-[#FACC15] text-[#FACC15]" />
-                        ))}
+      <section className="py-16 bg-[#B88E2F]/50">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex flex-col lg:flex-row items-start gap-12">
+                  <div className="lg:w-1/4">
+                    <div className="text-8xl text-black/50 font-nunito font-bold leading-none mb-4">
+                      "
+                    </div>
+                    <h2 className="text-xl md:text-2xl font-playfair font-semibold text-[#1A1A1A]">
+                      What our Customers say about us
+                    </h2>
+                  </div>
+      
+                  <div className="lg:w-3/4">
+                    {/* Mobile: Grid layout */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:hidden gap-4">
+                      {Array.from({ length: 4 }, (_, index) => (
+                        <div
+                          key={index}
+                          className="bg-white rounded-lg p-6 shadow-lg"
+                        >
+                          <p className="text-black mb-4 text-sm leading-normal">
+                            "Beautifully packaged and the scents are divine. Will
+                            definitely order again."
+                          </p>
+                          <div className="flex items-center space-x-3">
+                            <div className="w-10 h-10 bg-gray-300 rounded-full"></div>
+                            <div className="flex-1">
+                              <p className="font-medium text-black text-sm">
+                                Lily R.
+                              </p>
+                              <p className="text-xs text-black">Verified Customer</p>
+                            </div>
+                            <div className="flex space-x-1">
+                              {Array.from({ length: 5 }, (_, i) => (
+                                <Star
+                                  key={i}
+                                  className="w-4 h-4 fill-yellow-400 text-yellow-400"
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+      
+                    {/* Desktop: Scrolling layout */}
+                    <div className="hidden lg:block overflow-hidden">
+                      <div className="flex space-x-3 animate-scrollSlow">
+                        {Array.from(
+                          { length: 12 },
+                          (
+                            _,
+                            index 
+                          ) => (
+                            <div
+                              key={index}
+                              className="flex-shrink-0 w-[277px] bg-white rounded-lg p-4 shadow-lg"
+                            >
+                              <p className="text-black mb-4 text-sm leading-normal">
+                                "Beautifully packaged and the scents are divine. Will
+                                definitely order again."
+                              </p>
+                              <div className="flex items-center space-x-3">
+                                <div className="w-10 h-10 bg-gray-300 rounded-full"></div>
+                                <div className="flex-1">
+                                  <p className="font-medium text-black text-sm">
+                                    Lily R.
+                                  </p>
+                                  <p className="text-xs text-black">
+                                    Verified Customer
+                                  </p>
+                                </div>
+                                <div className="flex space-x-1">
+                                  {Array.from({ length: 5 }, (_, i) => (
+                                    <Star
+                                      key={i}
+                                      className="w-4 h-4 fill-[#FACC15] text-[#FACC15]"
+                                    />
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          )
+                        )}
                       </div>
                     </div>
                   </div>
-                ))}
+                </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+            </section>
       {/* Join Community */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -437,89 +496,7 @@ const Aesthetics = () => {
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="bg-[#B88E2F]/50 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-            {/* Company Info */}
-            <div>
-              <h3 className="text-lg font-lora font-medium text-black mb-4">Essia</h3>
-              <p className="text-black/60 text-sm leading-relaxed">
-                Transforming spaces through the art of luxury aromatherapy and handcrafted candles.
-              </p>
-              <div className="flex space-x-4 mt-6">
-                <div className="w-6 h-6 text-black/60 cursor-pointer hover:text-black">📷</div>
-                <div className="w-6 h-6 text-black/60 cursor-pointer hover:text-black">🐦</div>
-                <div className="w-6 h-6 text-black/60 cursor-pointer hover:text-black">📘</div>
-              </div>
-            </div>
-
-            {/* Quick Links */}
-            <div>
-              <h3 className="text-lg font-lora font-medium text-black mb-4">Quick Links</h3>
-              <ul className="space-y-3 text-sm text-black/60">
-                <li><a href="#" className="hover:text-black transition-colors">Candles</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Diffusers</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Essential Oils</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Gift Sets</a></li>
-              </ul>
-            </div>
-
-            {/* Support */}
-            <div>
-              <h3 className="text-lg font-lora font-medium text-black mb-4">Support</h3>
-              <ul className="space-y-3 text-sm text-black/60">
-                <li><a href="#" className="hover:text-black transition-colors">Contact Us</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Shipping Info</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Returns</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">Care Guide</a></li>
-                <li><a href="#" className="hover:text-black transition-colors">FAQ</a></li>
-              </ul>
-            </div>
-
-            {/* Contact */}
-            <div>
-              <h3 className="text-lg font-lora font-medium text-black mb-4">Contact</h3>
-              <div className="space-y-3 text-sm text-black/60">
-                <div className="flex items-center space-x-2">
-                  <span>📧</span>
-                  <span>contact@essia.com</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span>📞</span>
-                  <span>+91234567890</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span>📍</span>
-                  <span>Bengaluru, India</span>
-                </div>
-              </div>
-              
-              <div className="mt-6">
-                <h4 className="text-lg font-lora text-black/60 mb-3">Newsletter</h4>
-                <div className="flex">
-                  <input 
-                    type="email" 
-                    placeholder="Your email"
-                    className="flex-1 px-3 py-2 border border-[#B88E2F]/50 rounded-l-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#B88E2F]"
-                  />
-                  <button className="px-4 py-2 bg-[#7E6A52] text-white rounded-r-lg text-sm hover:bg-[#7E6A52]/90 transition-colors">
-                    Subscribe
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Footer Bottom */}
-          <div className="border-t border-black pt-6">
-            <p className="text-center text-black text-sm">
-              ©2025 Essia. All rights reserved. Made with love for your wellbeing.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };
