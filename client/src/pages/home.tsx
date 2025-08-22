@@ -95,9 +95,9 @@ export default function Home() {
             </div>
             <div className="relative">
               <img
-                src="https://pixabay.com/get/g6aa323937f00762e6880deb53f0fe7e69f4662a0ee06fe9af3c79f5a304ae90cda687adad3212ad7a0ef2eec55a63e1b77148cacef0d7985a66f834ec91cb5da_1280.jpg"
-                alt="Beautiful arrangement of lavender scented candles creating warm ambiance"
-                className="rounded-2xl shadow-2xl w-full h-auto"
+              src="https://images.unsplash.com/photo-1612293905607-b003de9e54fb?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGNhbmRsZXxlbnwwfHwwfHx8MA%3D%3D"
+              alt="Beautiful arrangement of lavender scented candles creating warm ambiance"
+              className="rounded-2xl shadow-2xl w-full h-auto"
               />
             </div>
           </div>
