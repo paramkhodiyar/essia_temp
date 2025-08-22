@@ -3,6 +3,7 @@ import { Search, ChevronDown, X, Check } from 'lucide-react';
 import Navbar from '@/components/ui/navbar';
 import Footer from '@/components/ui/footer';
 
+
 const CandleProduct = () => {
   const [selectedFilters, setSelectedFilters] = useState({
     keywords: ['Spring', 'Woody', 'Strongsmell'],
