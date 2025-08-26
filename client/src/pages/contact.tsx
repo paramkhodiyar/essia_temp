@@ -1,328 +1,245 @@
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { Button } from '../components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '../components/ui/form';
-import { Input } from '../components/ui/input';
-import { Textarea } from '../components/ui/textarea';
-import { useToast } from '../hooks/use-toast';
-import { MapPin, Phone, Mail, Clock } from 'lucide-react';
-
-const contactSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
-  subject: z.string().min(5, 'Subject must be at least 5 characters'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
-});
-
-type ContactFormData = z.infer<typeof contactSchema>;
+import React from "react";
+import Navbar from "../components/ui/navbar";
+import Footer from "../components/ui/footer";
+import {
+  Phone,
+  Mail,
+  Globe,
+  MapPin,
+  Instagram,
+  Twitter,
+  Facebook,
+} from "lucide-react";
 
 export default function Contact() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const { toast } = useToast();
-
-  const form = useForm<ContactFormData>({
-    resolver: zodResolver(contactSchema),
-    defaultValues: {
-      name: '',
-      email: '',
-      subject: '',
-      message: '',
-    },
-  });
-
-  const onSubmit = async (data: ContactFormData) => {
-    setIsSubmitting(true);
-    try {
-      // Simulate form submission
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      toast({
-        title: "Message Sent!",
-        description: "Thank you for contacting us. We'll get back to you within 24 hours.",
-      });
-      
-      form.reset();
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to send message. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const contactInfo = [
-    {
-      icon: <MapPin className="h-6 w-6 text-purple-primary" />,
-      title: "Visit Our Studio",
-      details: ["123 Candle Lane", "Artisan District, CA 90210", "United States"]
-    },
-    {
-      icon: <Phone className="h-6 w-6 text-purple-primary" />,
-      title: "Call Us",
-      details: ["+1 (555) 123-4567", "Mon-Fri: 9AM-6PM PST", "Weekend: 10AM-4PM PST"]
-    },
-    {
-      icon: <Mail className="h-6 w-6 text-purple-primary" />,
-      title: "Email Us",
-      details: ["hello@essia.com", "support@essia.com", "We respond within 24 hours"]
-    },
-    {
-      icon: <Clock className="h-6 w-6 text-purple-primary" />,
-      title: "Business Hours",
-      details: ["Monday - Friday: 9AM - 6PM", "Saturday: 10AM - 4PM", "Sunday: Closed"]
-    }
-  ];
-
-  const faqs = [
-    {
-      question: "How long do your candles burn?",
-      answer: "Our candles have varying burn times depending on size. Most 8oz candles burn for 40-50 hours, while our 10oz candles can burn for up to 60 hours with proper care."
-    },
-    {
-      question: "Do you offer custom scents?",
-      answer: "Yes! We love creating custom scents for special occasions. Please contact us with your requirements and we'll work with you to create the perfect fragrance."
-    },
-    {
-      question: "What is your return policy?",
-      answer: "We offer a 30-day return policy for unused candles in original packaging. If you're not satisfied with your purchase, please contact us for a full refund or exchange."
-    },
-    {
-      question: "Do you ship internationally?",
-      answer: "Currently, we ship within the United States. We're working on expanding our shipping options to serve international customers soon."
-    }
-  ];
-
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-white">
+      <Navbar />
+
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-purple-light to-purple-accent py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl lg:text-5xl font-serif font-bold text-purple-dark mb-6">
-            Get in Touch
+      <div className="relative h-[427px] flex items-center justify-center">
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url(https://api.builder.io/api/v1/image/assets/TEMP/307aeff18494242c744473c5a633f6763aaa555d?width=2880)",
+          }}
+        >
+          <div className="absolute inset-0 bg-black/40"></div>
+        </div>
+        <div className="relative z-10">
+          <h1 className="font-playfair text-[42px] font-bold text-white leading-[72px] text-center">
+            Contact Us
           </h1>
-          <p className="text-xl text-purple-dark/80 leading-relaxed">
-            We'd love to hear from you. Whether you have questions about our candles, 
-            need help with your order, or want to share your experience, we're here to help.
-          </p>
         </div>
-      </section>
+      </div>
 
-      {/* Contact Form & Info */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            {/* Contact Form */}
-            <div>
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-2xl font-serif text-purple-dark">
-                    Send us a Message
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <FormField
-                          control={form.control}
-                          name="name"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>Name</FormLabel>
-                              <FormControl>
-                                <Input placeholder="Your full name" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-
-                        <FormField
-                          control={form.control}
-                          name="email"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>Email</FormLabel>
-                              <FormControl>
-                                <Input type="email" placeholder="your@email.com" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                      </div>
-
-                      <FormField
-                        control={form.control}
-                        name="subject"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Subject</FormLabel>
-                            <FormControl>
-                              <Input placeholder="What's this about?" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="message"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Message</FormLabel>
-                            <FormControl>
-                              <Textarea
-                                placeholder="Tell us more about your inquiry..."
-                                className="min-h-[120px]"
-                                {...field}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <Button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="w-full bg-purple-primary text-white hover:bg-purple-primary/90 py-3 text-lg font-semibold"
-                      >
-                        {isSubmitting ? 'Sending...' : 'Send Message'}
-                      </Button>
-                    </form>
-                  </Form>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Contact Information */}
+      {/* Contact Form and Info Section */}
+      <div className="max-w-[1130px] mx-auto px-4 py-16 lg:py-24">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-24">
+          {/* Contact Form */}
+          <div className="flex-1 max-w-[483px]">
             <div className="space-y-8">
-              <div>
-                <h2 className="text-2xl font-serif font-bold text-purple-dark mb-6">
-                  Contact Information
-                </h2>
-                <p className="text-purple-dark/70 mb-8 leading-relaxed">
-                  Our team is here to help you with any questions or concerns. 
-                  Reach out through any of the following channels.
+              {/* Name Field */}
+              <div className="space-y-3">
+                <label className="text-[#414141] text-lg font-inter leading-[31px]">
+                  Your Name
+                </label>
+                <div className="relative">
+                  <input
+                    type="text"
+                    placeholder="Full Name"
+                    className="w-full h-[50px] px-[18px] py-[9px] border border-black/20 rounded-xl text-lg placeholder:text-[#414141]/50 font-inter focus:outline-none focus:ring-2 focus:ring-[#CDAF5B] focus:border-transparent"
+                  />
+                </div>
+              </div>
+
+              {/* Email Field */}
+              <div className="space-y-3">
+                <label className="text-[#414141] text-lg font-inter leading-[31px]">
+                  Your Email
+                </label>
+                <div className="relative">
+                  <input
+                    type="email"
+                    placeholder="Email Address"
+                    className="w-full h-[50px] px-[18px] py-[9px] border border-black/20 rounded-xl text-lg placeholder:text-[#414141]/50 font-inter focus:outline-none focus:ring-2 focus:ring-[#CDAF5B] focus:border-transparent"
+                  />
+                </div>
+              </div>
+
+              {/* Subject Field */}
+              <div className="space-y-3">
+                <label className="text-[#414141] text-lg font-inter leading-[31px]">
+                  Subject
+                </label>
+                <div className="relative">
+                  <input
+                    type="text"
+                    placeholder="Subject"
+                    className="w-full h-[50px] px-[18px] py-[9px] border border-black/20 rounded-xl text-lg placeholder:text-[#414141]/50 font-inter focus:outline-none focus:ring-2 focus:ring-[#CDAF5B] focus:border-transparent"
+                  />
+                </div>
+              </div>
+
+              {/* Message Field */}
+              <div className="space-y-3">
+                <label className="text-[#414141] text-lg font-inter leading-[31px]">
+                  Your Message
+                </label>
+                <div className="relative">
+                  <textarea
+                    placeholder="Type your message here"
+                    rows={6}
+                    className="w-full min-h-[160px] px-[18px] py-[9px] border border-black/20 rounded-xl text-lg placeholder:text-[#414141]/50 font-inter resize-none focus:outline-none focus:ring-2 focus:ring-[#CDAF5B] focus:border-transparent"
+                  />
+                </div>
+              </div>
+
+              <button type="submit" className="mt-4 w-full max-w-sm bg-[#CDAF5B] text-white font-medium py-3 rounded-lg hover:bg-[#b8984f] transition-colors shadow-md" >
+                Send Message
+              </button>
+            </div>
+          </div>
+
+          {/* Contact Information */}
+          <div className="flex-1 max-w-[554px] space-y-10">
+            {/* Header */}
+            <div className="space-y-5">
+              <div className="space-y-3">
+                <p className="text-[#CDAF5B] font-playfair text-lg italic font-medium leading-[30px]">
+                  Contact Us
                 </p>
+                <h2 className="text-black font-playfair text-[32px] font-medium leading-[30px]">
+                  Get in Touch
+                </h2>
+              </div>
+              <p className="text-[#414141] font-inter text-base leading-[27px]">
+                Lorem ipsum dolor sit amet, consectetuer adipi scing elit, sed
+                diam nonummy nibh euismod tincidunt ut laoreet dolore magn.
+                Lorem ipsum dolor sit amet, consectetuer adipi scing elit, sed
+                diam nonummy nibh euismod tincidunt ut laoreet dolore magn.
+              </p>
+            </div>
+
+            {/* Contact Methods */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-4">
+              {/* Call Us */}
+              <div className="flex items-center gap-[22px]">
+                <div className="w-[42px] h-[42px] flex-shrink-0">
+                  <Phone
+                    className="w-full h-full text-[#CDAF5B]"
+                    strokeWidth={1.5}
+                  />
+                </div>
+                <div className="space-y-[7px]">
+                  <p className="text-black font-inter text-base leading-normal">
+                    Call Us
+                  </p>
+                  <p className="text-black/60 font-inter text-base font-light leading-normal">
+                    +91234567890
+                  </p>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {contactInfo.map((info, index) => (
-                  <Card key={index} className="bg-purple-light/30 border-purple-accent/30">
-                    <CardContent className="p-6">
-                      <div className="flex items-start space-x-4">
-                        <div className="flex-shrink-0 mt-1">
-                          {info.icon}
-                        </div>
-                        <div>
-                          <h3 className="font-semibold text-purple-dark mb-2">
-                            {info.title}
-                          </h3>
-                          {info.details.map((detail, idx) => (
-                            <p key={idx} className="text-purple-dark/70 text-sm">
-                              {detail}
-                            </p>
-                          ))}
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
+              {/* Email Us */}
+              <div className="flex items-center gap-[22px]">
+                <div className="w-[42px] h-[42px] flex-shrink-0">
+                  <Mail
+                    className="w-full h-full text-[#CDAF5B]"
+                    strokeWidth={1.5}
+                  />
+                </div>
+                <div className="space-y-[7px]">
+                  <p className="text-black font-inter text-base leading-normal">
+                    Email Us
+                  </p>
+                  <p className="text-black/60 font-inter text-base font-light leading-normal">
+                    essia@gmail.com
+                  </p>
+                </div>
               </div>
 
-              {/* Map Placeholder */}
-              <Card>
-                <CardContent className="p-0">
-                  <div className="bg-gradient-to-br from-purple-accent/20 to-purple-secondary/20 h-64 rounded-lg flex items-center justify-center">
-                    <div className="text-center">
-                      <MapPin className="h-12 w-12 text-purple-primary mx-auto mb-4" />
-                      <p className="text-purple-dark font-medium">Interactive Map</p>
-                      <p className="text-purple-dark/60 text-sm">Visit us at our studio location</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+              {/* Website */}
+              <div className="flex items-center gap-[22px]">
+                <div className="w-[42px] h-[42px] flex-shrink-0">
+                  <Globe
+                    className="w-full h-full text-[#CDAF5B]"
+                    strokeWidth={1.5}
+                  />
+                </div>
+                <div className="space-y-[7px]">
+                  <p className="text-black font-inter text-base leading-normal">
+                    Website
+                  </p>
+                  <p className="text-black/60 font-inter text-base font-light leading-normal">
+                    www.essia.com
+                  </p>
+                </div>
+              </div>
+
+              {/* Address */}
+              <div className="flex items-center gap-[22px]">
+                <div className="w-[42px] h-[42px] flex-shrink-0">
+                  <MapPin
+                    className="w-full h-full text-[#CDAF5B]"
+                    strokeWidth={1.5}
+                  />
+                </div>
+                <div className="space-y-[7px]">
+                  <p className="text-black font-inter text-base leading-normal">
+                    Address
+                  </p>
+                  <p className="text-black/60 font-inter text-sm font-light leading-normal">
+                    Bengaluru, India
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Social Media */}
+            <div className="space-y-[21px]">
+              <p className="text-black font-inter text-base leading-normal">
+                Follow Us On
+              </p>
+              <div className="flex items-center gap-[30px]">
+                <a
+                  href="#"
+                  className="w-6 h-6 text-[#CDAF5B] hover:text-[#CDAF5B]/80 transition-colors"
+                >
+                  <Instagram size={24} strokeWidth={1.5} />
+                </a>
+                <a
+                  href="#"
+                  className="w-6 h-6 text-[#CDAF5B] hover:text-[#CDAF5B]/80 transition-colors"
+                >
+                  <Twitter size={24} fill="currentColor" strokeWidth={0} />
+                </a>
+                <a
+                  href="#"
+                  className="w-6 h-6 text-[#CDAF5B] hover:text-[#CDAF5B]/80 transition-colors"
+                >
+                  <Facebook size={24} fill="currentColor" strokeWidth={0} />
+                </a>
+              </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* FAQ Section */}
-      <section className="py-20 bg-purple-light/50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-serif font-bold text-purple-dark mb-4">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-lg text-purple-dark/70">
-              Find answers to common questions about our candles and services.
-            </p>
-          </div>
+      {/* Map Section */}
+      <div className="w-full h-[375px] relative overflow-hidden rounded-2xl shadow-md">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248849.90089754952!2d77.46612893427296!3d12.9539456158976!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1756110978781!5m2!1sen!2sin"
+          className="w-full h-full"
+          style={{ border: 0 }}
+          // allowFullScreen=""
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
 
-          <div className="space-y-6">
-            {faqs.map((faq, index) => (
-              <Card key={index} className="bg-white">
-                <CardContent className="p-8">
-                  <h3 className="text-lg font-semibold text-purple-dark mb-4">
-                    {faq.question}
-                  </h3>
-                  <p className="text-purple-dark/80 leading-relaxed">
-                    {faq.answer}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <p className="text-purple-dark/70 mb-4">
-              Can't find what you're looking for?
-            </p>
-            <Button 
-              onClick={() => document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' })}
-              variant="outline" 
-              className="border-purple-primary text-purple-primary hover:bg-purple-primary hover:text-white"
-            >
-              Ask Us Directly
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Newsletter CTA */}
-      <section className="py-20 bg-gradient-to-br from-purple-primary to-purple-secondary">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl lg:text-4xl font-serif font-bold text-white mb-6">
-            Stay Connected
-          </h2>
-          <p className="text-xl text-white/90 mb-8 leading-relaxed">
-            Join our newsletter for candle care tips, new product announcements, 
-            and exclusive offers delivered to your inbox.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-            <Input
-              type="email"
-              placeholder="Enter your email address"
-              className="flex-1 bg-white border-white text-purple-dark placeholder:text-purple-dark/60"
-            />
-            <Button className="bg-white text-purple-primary hover:bg-gray-100 px-8 py-2 font-semibold">
-              Subscribe
-            </Button>
-          </div>
-          <p className="text-white/70 text-sm mt-4">
-            We respect your privacy. Unsubscribe at any time.
-          </p>
-        </div>
-      </section>
+      <Footer />
     </div>
   );
 }

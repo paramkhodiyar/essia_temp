@@ -50,7 +50,7 @@ const Navbar: React.FC = () => {
             {/* Navigation Links */}
             <div className="hidden lg:flex items-center space-x-6">
               <NavLink
-                to="/home" // Assuming you have a /home route
+                to="/"
                 className={({ isActive }) =>
                   `font-medium transition-colors ${
                     isActive ? "text-[#B88E2F]" : "text-black/70 hover:text-[#B88E2F]"
@@ -61,7 +61,7 @@ const Navbar: React.FC = () => {
               </NavLink>
 
               <NavLink
-                to="/categories"
+                to="/candles"
                 className={({ isActive }) =>
                   `font-medium transition-colors ${
                     isActive ? "text-[#B88E2F]" : "text-black/70 hover:text-[#B88E2F]"

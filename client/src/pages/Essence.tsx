@@ -16,6 +16,7 @@ import {
   Twitter,
   Facebook,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import relax from "../media/relax.png";
 import meditation from "../media/meditation.png";
 import runn from "../media/runn.png";
@@ -84,56 +85,66 @@ export default function Essence() {
 
       {/* Product Categories */}
       <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            {[
-              {
-                name: "Candles",
-                image:
-                  "https://api.builder.io/api/v1/image/assets/TEMP/90b21206757d67142ba8d160089ecb7888df3169?width=442",
-              },
-              {
-                name: "Diffusers",
-                image:
-                  "https://api.builder.io/api/v1/image/assets/TEMP/14609551fcc0158d4f8ae2bbec936451332cbe08?width=442",
-              },
-              {
-                name: "Mists Sprays",
-                image:
-                  "https://api.builder.io/api/v1/image/assets/TEMP/e9a3cde0188b40a45a986196bc0a0a5e1d607b8f?width=436",
-              },
-              {
-                name: "Aroma Oils",
-                image:
-                  "https://api.builder.io/api/v1/image/assets/TEMP/c033cd430dd63a8a1908dead93df29ee5117d4da?width=442",
-              },
-              {
-                name: "Gift sets",
-                image:
-                  "https://api.builder.io/api/v1/image/assets/TEMP/b63f2332962d506ea76d10e2ebd5234bd5aa6607?width=442",
-              },
-              {
-                name: "Herb Sachets",
-                image:
-                  "https://api.builder.io/api/v1/image/assets/TEMP/e19e63905a8162aec492fd90c43cb8eefdaedf1d?width=442",
-              },
-            ].map((category, index) => (
-              <div key={index} className="text-center group cursor-pointer">
-                <div className="w-full h-40 rounded-xl overflow-hidden mb-3 transition-transform hover:scale-105">
-                  <img
-                    src={category.image}
-                    alt={category.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <h3 className="text-lg font-medium text-black/60 group-hover:text-black transition-colors">
-                  {category.name}
-                </h3>
-              </div>
-            ))}
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+      {[
+        {
+          name: "Candles",
+          image:
+            "https://api.builder.io/api/v1/image/assets/TEMP/90b21206757d67142ba8d160089ecb7888df3169?width=442",
+          link: "/candles",
+        },
+        {
+          name: "Diffusers",
+          image:
+            "https://api.builder.io/api/v1/image/assets/TEMP/14609551fcc0158d4f8ae2bbec936451332cbe08?width=442",
+          link: "/diffusers",
+        },
+        {
+          name: "Mists Sprays",
+          image:
+            "https://api.builder.io/api/v1/image/assets/TEMP/e9a3cde0188b40a45a986196bc0a0a5e1d607b8f?width=436",
+          link: "/mists",
+        },
+        {
+          name: "Aroma Oils",
+          image:
+            "https://api.builder.io/api/v1/image/assets/TEMP/c033cd430dd63a8a1908dead93df29ee5117d4da?width=442",
+          link: "/aroma-oils",
+        },
+        {
+          name: "Gift sets",
+          image:
+            "https://api.builder.io/api/v1/image/assets/TEMP/b63f2332962d506ea76d10e2ebd5234bd5aa6607?width=442",
+          link: "/gift-sets",
+        },
+        {
+          name: "Herb Sachets",
+          image:
+            "https://api.builder.io/api/v1/image/assets/TEMP/e19e63905a8162aec492fd90c43cb8eefdaedf1d?width=442",
+          link: "/herb-sachets",
+        },
+      ].map((category, index) => (
+        <Link
+          to={category.link}
+          key={index}
+          className="text-center group cursor-pointer"
+        >
+          <div className="w-full h-40 rounded-xl overflow-hidden mb-3 transition-transform hover:scale-105">
+            <img
+              src={category.image}
+              alt={category.name}
+              className="w-full h-full object-cover"
+            />
           </div>
-        </div>
-      </section>
+          <h3 className="text-lg font-medium text-black/60 group-hover:text-black transition-colors">
+            {category.name}
+          </h3>
+        </Link>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* Featured Products */}
       <section className="py-16 bg-[#F5F5F5]">

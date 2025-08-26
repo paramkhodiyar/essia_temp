@@ -7,12 +7,13 @@ import { TooltipProvider } from "./components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Contact from "./pages/contact";
-import ContactTest from "./pages/contacttest";
 import CandleProduct from "./pages/CandleProduct";
+import DiffuserProduct from "./pages/DiffuserProduct";
+import MistSpray from "./pages/MistSpray";
 import Essence from "./pages/Essence";
-
 import NotFound from "./pages/NotFound";
 import Aesthetics from "./pages/Aesthetics";
+import Blog from "./pages/blog";
 
 const queryClient = new QueryClient();
 
@@ -25,8 +26,11 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Essence />} />
           <Route path="/aesthetics" element={<Aesthetics />} />
-          <Route path="/categories" element={<CandleProduct />} />
-          <Route path="/contact" element={<ContactTest />} />
+          <Route path="/candles" element={<CandleProduct />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path = "/mists" element = {<MistSpray />} />
+          <Route path="/diffusers" element={<DiffuserProduct />} />
           {/* Add other routes here */}
           <Route path="*" element={<NotFound />} />
         </Routes>

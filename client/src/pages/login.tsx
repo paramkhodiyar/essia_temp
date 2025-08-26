@@ -36,7 +36,7 @@ export default function Login() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const { refetchUser, isAuthenticated } = useAuthContext(); // ✅
+  const { refetchUser, isAuthenticated } = useAuthContext();
 
   const form = useForm<LoginData>({
     resolver: zodResolver(loginSchema),
