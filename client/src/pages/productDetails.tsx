@@ -8,8 +8,11 @@ import { useToast } from '../hooks/use-toast';
 
 const ProductDetails: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { addToCart } = useCart();
+  const { toast } = useToast();
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [expandedSections, setExpandedSections] = useState<{ [key: string]: boolean }>({
     description: false,
     ingredients: false,
