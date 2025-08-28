@@ -6,6 +6,7 @@ import { Toaster as Sonner } from "./components/ui/sonner";
 import { TooltipProvider } from "./components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { CartProvider } from "./context/cart-context";
 import Contact from "./pages/contact";
 import CandleProduct from "./pages/CandleProduct";
 import DiffuserProduct from "./pages/DiffuserProduct";
@@ -19,6 +20,7 @@ import ProductDetails from "./pages/productDetails";
 import AromaOils from "./pages/AromaOils";
 import GiftSets from "./pages/GifstSets";
 import HerbSatchet from "./pages/HerbSatchet";
+import Cart from "./pages/cart";
 
 const queryClient = new QueryClient();
 
