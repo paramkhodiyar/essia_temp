@@ -129,7 +129,14 @@ const Navbar: React.FC = () => {
             {/* Icons */}
             <div className="flex items-center space-x-6">
               <Search className="w-6 h-6 text-black hover:text-[#B88E2F] cursor-pointer transition-colors" />
-              <ShoppingCart className="w-6 h-6 text-black hover:text-[#B88E2F] cursor-pointer transition-colors" />
+              <Link to="/cart" className="relative">
+                <ShoppingCart className="w-6 h-6 text-black hover:text-[#B88E2F] cursor-pointer transition-colors" />
+                {cartCount > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-[#B88E2F] text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
+                    {cartCount}
+                  </span>
+                )}
+              </Link>
               <User className="w-6 h-6 text-black hover:text-[#B88E2F] cursor-pointer transition-colors" />
               <Menu className="lg:hidden w-6 h-6 text-black cursor-pointer" />
             </div>
