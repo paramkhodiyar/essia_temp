@@ -41,10 +41,20 @@ export default function ProductDetail() {
 
   const handleAddToCart = async () => {
     if (!product || !product.inStock) return;
-    
+
     setIsAddingToCart(true);
     try {
-      await addToCart(Number(product.id), quantity);
+      await addToCart(
+        {
+          id: Number(product.id),
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          description: product.description,
+          scent: product.scent,
+        },
+        quantity
+      );
       toast({
         title: "Added to Cart",
         description: `${quantity} ${product.name}${quantity > 1 ? 's' : ''} added to your cart.`,
