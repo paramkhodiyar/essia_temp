@@ -26,28 +26,31 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Essence />} />
-          <Route path="/aesthetics" element={<Aesthetics />} />
-          <Route path="/candles" element={<CandleProduct />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogDetails />} />
-          <Route path="/product/:slug" element={<ProductDetails />} />
-          <Route path = "/mists" element = {<MistSpray />} />
-          <Route path="/diffusers" element={<DiffuserProduct />} />
-          <Route path="/aroma-oils" element={<AromaOils />} />
-          <Route path="/gift-sets" element={<GiftSets />} />
-          <Route path="/herb-satchets" element={<HerbSatchet />} />
-          {/* Add other routes here */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
+    <CartProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Essence />} />
+            <Route path="/aesthetics" element={<Aesthetics />} />
+            <Route path="/candles" element={<CandleProduct />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogDetails />} />
+            <Route path="/product/:slug" element={<ProductDetails />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path = "/mists" element = {<MistSpray />} />
+            <Route path="/diffusers" element={<DiffuserProduct />} />
+            <Route path="/aroma-oils" element={<AromaOils />} />
+            <Route path="/gift-sets" element={<GiftSets />} />
+            <Route path="/herb-satchets" element={<HerbSatchet />} />
+            {/* Add other routes here */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </CartProvider>
   </QueryClientProvider>
 );
 export default App;
