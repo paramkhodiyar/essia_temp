@@ -227,8 +227,12 @@ const ProductDetails: React.FC = () => {
                 <button className="flex-1 px-6 py-4 bg-[#1C2B30] text-white rounded-xl text-base font-inter hover:bg-[#1C2B30]/90 transition-colors">
                   Buy Now
                 </button>
-                <button className="flex-1 px-6 py-4 border border-[#47301D] text-black rounded-xl text-base font-inter hover:bg-[#47301D]/5 transition-colors">
-                  Add to Cart
+                <button
+                  onClick={handleAddToCart}
+                  disabled={isAddingToCart}
+                  className="flex-1 px-6 py-4 border border-[#47301D] text-black rounded-xl text-base font-inter hover:bg-[#47301D]/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isAddingToCart ? 'Adding...' : 'Add to Cart'}
                 </button>
               </div>
             </div>
