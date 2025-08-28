@@ -1,6 +1,7 @@
 import React from 'react';
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, Link } from "react-router-dom";
 import { Search, ShoppingCart, User, Menu } from 'lucide-react';
+import { useCart } from '../../context/cart-context';
 
 const Navbar: React.FC = () => {
   const location = useLocation();
