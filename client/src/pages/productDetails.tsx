@@ -3,11 +3,16 @@ import { useParams, Link } from 'react-router-dom';
 import { Heart, Share2, Minus, Plus, ChevronRight, Truck, RotateCcw } from 'lucide-react';
 import Navbar from '../components/ui/navbar';
 import Footer from '../components/ui/footer';
+import { useCart } from '../context/cart-context';
+import { useToast } from '../hooks/use-toast';
 
 const ProductDetails: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { addToCart } = useCart();
+  const { toast } = useToast();
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [expandedSections, setExpandedSections] = useState<{ [key: string]: boolean }>({
     description: false,
     ingredients: false,
@@ -17,7 +22,7 @@ const ProductDetails: React.FC = () => {
 
   // Mock product data - in a real app, this would be fetched based on the slug
   const productData = {
-    id: slug,
+    id: parseInt(slug || '1'), // Convert slug to number for cart functionality
     breadcrumb: ['Home', 'Shop', 'Candle'],
     title: "Premium scented Candle set of 2",
     price: 599,
@@ -83,6 +88,34 @@ const ProductDetails: React.FC = () => {
 
   const incrementQuantity = () => setQuantity(prev => prev + 1);
   const decrementQuantity = () => setQuantity(prev => Math.max(1, prev - 1));
+
+  const handleAddToCart = async () => {
+    setIsAddingToCart(true);
+    try {
+      await addToCart(
+        {
+          id: productData.id,
+          name: productData.title,
+          price: String(productData.price),
+          image: productData.images[0],
+          description: productData.description,
+        },
+        quantity
+      );
+      toast({
+        title: "Added to Cart",
+        description: `${productData.title} has been added to your cart.`,
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to add item to cart. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsAddingToCart(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -203,8 +236,12 @@ const ProductDetails: React.FC = () => {
                 <button className="flex-1 px-6 py-4 bg-[#1C2B30] text-white rounded-xl text-base font-inter hover:bg-[#1C2B30]/90 transition-colors">
                   Buy Now
                 </button>
-                <button className="flex-1 px-6 py-4 border border-[#47301D] text-black rounded-xl text-base font-inter hover:bg-[#47301D]/5 transition-colors">
-                  Add to Cart
+                <button
+                  onClick={handleAddToCart}
+                  disabled={isAddingToCart}
+                  className="flex-1 px-6 py-4 border border-[#47301D] text-black rounded-xl text-base font-inter hover:bg-[#47301D]/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isAddingToCart ? 'Adding...' : 'Add to Cart'}
                 </button>
               </div>
             </div>

@@ -1,31 +1,28 @@
-import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { createContext, useContext } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { apiRequest } from '../lib/queryClient';
-import { getSessionId } from '../lib/utils';
 
-// Define CartItem and Product types if not already imported
+// Types for cart and product
 interface CartItem {
-  id: number;
+  id: number; // cart line id
   productId: number;
   quantity: number;
-  // add other fields as needed
+  product: Product;
 }
 
 interface Product {
-  description: ReactNode;
-  scent: any;
-  image: string | undefined;
   id: number;
   name: string;
-  price: string;
-  // add other fields as needed
+  price: string; // keep as string to match existing utils
+  image?: string;
+  description?: string;
+  scent?: string;
 }
 
 interface CartContextType {
-  cartItems: (CartItem & { product: Product })[];
+  cartItems: CartItem[];
   cartCount: number;
   cartTotal: number;
-  addToCart: (productId: number, quantity?: number) => Promise<void>;
+  addToCart: (product: Product, quantity?: number) => Promise<void>;
   updateQuantity: (cartItemId: number, quantity: number) => Promise<void>;
   removeFromCart: (cartItemId: number) => Promise<void>;
   clearCart: () => Promise<void>;
@@ -44,25 +41,42 @@ export function useCart() {
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const queryClient = useQueryClient();
-  const [sessionId] = useState(() => getSessionId());
 
-  const { data: cartItems = [], isLoading } = useQuery({
+  // Helpers to interact with localStorage
+  const readCart = (): CartItem[] => {
+    try {
+      const raw = localStorage.getItem('cart');
+      return raw ? (JSON.parse(raw) as CartItem[]) : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const writeCart = (items: CartItem[]) => {
+    localStorage.setItem('cart', JSON.stringify(items));
+  };
+
+  const { data: cartItems = [], isLoading } = useQuery<CartItem[]>({
     queryKey: ['/api/cart'],
-    queryFn: async () => {
-      const response = await fetch('/api/cart', {
-        headers: {
-          'X-Session-ID': sessionId,
-        },
-        credentials: 'include',
-      });
-      if (!response.ok) throw new Error('Failed to fetch cart');
-      return response.json();
-    },
+    queryFn: async () => readCart(),
   });
 
   const addToCartMutation = useMutation({
-    mutationFn: async ({ productId, quantity = 1 }: { productId: number; quantity?: number }) => {
-      return apiRequest('POST', '/api/cart', { productId, quantity });
+    mutationFn: async ({ product, quantity = 1 }: { product: Product; quantity?: number }) => {
+      const items = readCart();
+      const existing = items.find((i) => i.productId === product.id);
+      if (existing) {
+        existing.quantity += quantity;
+      } else {
+        items.push({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          productId: product.id,
+          quantity,
+          product,
+        });
+      }
+      writeCart(items);
+      return items;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
@@ -71,7 +85,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const updateQuantityMutation = useMutation({
     mutationFn: async ({ cartItemId, quantity }: { cartItemId: number; quantity: number }) => {
-      return apiRequest('PUT', `/api/cart/${cartItemId}`, { quantity });
+      const items = readCart();
+      const target = items.find((i) => i.id === cartItemId);
+      if (target) target.quantity = Math.max(1, quantity);
+      writeCart(items);
+      return items;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
@@ -80,7 +98,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const removeFromCartMutation = useMutation({
     mutationFn: async (cartItemId: number) => {
-      return apiRequest('DELETE', `/api/cart/${cartItemId}`);
+      const items = readCart().filter((i) => i.id !== cartItemId);
+      writeCart(items);
+      return items;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
@@ -89,33 +109,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const clearCartMutation = useMutation({
     mutationFn: async () => {
-      return apiRequest('DELETE', '/api/cart');
+      writeCart([]);
+      return [] as CartItem[];
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
     },
   });
 
-  const cartCount = cartItems.reduce((sum: number, item: any) => sum + item.quantity, 0);
-  const cartTotal = cartItems.reduce((sum: number, item: any) => 
-    sum + (parseFloat(item.product.price) * item.quantity), 0
-  );
-
-  // Set session ID header for API requests
-  useEffect(() => {
-    const originalRequest = apiRequest;
-    (window as any).apiRequest = (method: string, url: string, data?: unknown) => {
-      return fetch(url, {
-        method,
-        headers: {
-          ...(data ? { "Content-Type": "application/json" } : {}),
-          'X-Session-ID': sessionId,
-        },
-        body: data ? JSON.stringify(data) : undefined,
-        credentials: "include",
-      });
-    };
-  }, [sessionId]);
+  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const cartTotal = cartItems.reduce((sum, item) => sum + parseFloat(item.product.price) * item.quantity, 0);
 
   return (
     <CartContext.Provider
@@ -123,8 +126,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         cartItems,
         cartCount,
         cartTotal,
-        addToCart: async (productId: number, quantity = 1) => {
-          await addToCartMutation.mutateAsync({ productId, quantity });
+        addToCart: async (product: Product, quantity = 1) => {
+          await addToCartMutation.mutateAsync({ product, quantity });
         },
         updateQuantity: async (cartItemId: number, quantity: number) => {
           await updateQuantityMutation.mutateAsync({ cartItemId, quantity });
