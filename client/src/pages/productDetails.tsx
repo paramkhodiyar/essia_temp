@@ -22,7 +22,7 @@ const ProductDetails: React.FC = () => {
 
   // Mock product data - in a real app, this would be fetched based on the slug
   const productData = {
-    id: slug,
+    id: parseInt(slug || '1'), // Convert slug to number for cart functionality
     breadcrumb: ['Home', 'Shop', 'Candle'],
     title: "Premium scented Candle set of 2",
     price: 599,
