@@ -3,6 +3,8 @@ import { useParams, Link } from 'react-router-dom';
 import { Heart, Share2, Minus, Plus, ChevronRight, Truck, RotateCcw } from 'lucide-react';
 import Navbar from '../components/ui/navbar';
 import Footer from '../components/ui/footer';
+import { useCart } from '../context/cart-context';
+import { useToast } from '../hooks/use-toast';
 
 const ProductDetails: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
