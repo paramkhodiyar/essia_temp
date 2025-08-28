@@ -92,7 +92,16 @@ const ProductDetails: React.FC = () => {
   const handleAddToCart = async () => {
     setIsAddingToCart(true);
     try {
-      await addToCart(productData.id, quantity);
+      await addToCart(
+        {
+          id: productData.id,
+          name: productData.title,
+          price: String(productData.price),
+          image: productData.images[0],
+          description: productData.description,
+        },
+        quantity
+      );
       toast({
         title: "Added to Cart",
         description: `${productData.title} has been added to your cart.`,
