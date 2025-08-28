@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { Search, ChevronDown, X, Check } from 'lucide-react';
 import Navbar from '@/components/ui/navbar';
 import Footer from '@/components/ui/footer';
@@ -384,9 +385,12 @@ const DiffuserProduct: React.FC = () => {
   }
 
   const ProductCard: React.FC<ProductCardProps> = ({ product }) => (
-    <div className="bg-white rounded-xl border border-gray-300 overflow-hidden hover:shadow-lg transition-shadow">
+    <Link
+      to={`/product/${product.id}`}
+      className="block bg-white rounded-xl border border-gray-300 overflow-hidden hover:shadow-lg transition-all duration-300 hover:scale-105 cursor-pointer"
+    >
       <div className="relative aspect-[4/3]">
-        <img 
+        <img
           src={product.image}
           alt={product.title}
           className="w-full h-full object-cover"
@@ -405,7 +409,7 @@ const DiffuserProduct: React.FC = () => {
         )}
       </div>
       <div className="p-4">
-        <h3 className="text-lg font-medium text-black opacity-60 mb-5 line-clamp-2">
+        <h3 className="text-lg font-medium text-black opacity-60 mb-5 line-clamp-2 hover:text-[#B88E2F] transition-colors">
           {product.title}
         </h3>
         <div className="flex items-center justify-between">
@@ -418,7 +422,7 @@ const DiffuserProduct: React.FC = () => {
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 
   const productsToShow = filteredAndSortedProducts.slice((currentPage - 1) * 9, currentPage * 9);

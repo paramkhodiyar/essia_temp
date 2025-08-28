@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '../components/ui/navbar';
 import Footer from '../components/ui/footer';
 
@@ -91,29 +92,31 @@ const Blog: React.FC = () => {
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-16">
-          <div className="order-2 lg:order-1">
+          <Link to={`/blog/${featuredPost.id}`} className="order-2 lg:order-1 group">
             <img
               src={featuredPost.image}
               alt={featuredPost.title}
-              className="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-lg shadow-lg"
+              className="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-lg shadow-lg transition-transform duration-300 group-hover:scale-105"
             />
-          </div>
-          
+          </Link>
+
           <div className="order-1 lg:order-2 flex flex-col justify-center">
             <div className="mb-4">
               <span className="text-sm font-inter text-black tracking-wide">
                 {featuredPost.category}
               </span>
             </div>
-            
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-playfair font-medium text-black leading-tight mb-6">
-              {featuredPost.title}
-            </h1>
-            
+
+            <Link to={`/blog/${featuredPost.id}`} className="group">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-playfair font-medium text-black leading-tight mb-6 group-hover:text-[#B88E2F] transition-colors duration-300">
+                {featuredPost.title}
+              </h1>
+            </Link>
+
             <p className="text-base lg:text-lg font-lora text-[#414141] leading-relaxed mb-8">
               {featuredPost.excerpt}
             </p>
-            
+
             <div className="flex items-center">
               <img
                 src={featuredPost.author.avatar}
@@ -134,46 +137,49 @@ const Blog: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-16">
           {blogPosts.map((post) => (
-            <article 
-              key={post.id} 
+            <Link
+              key={post.id}
+              to={`/blog/${post.id}`}
               className="group cursor-pointer transform transition-all duration-300 hover:scale-105 hover:shadow-xl"
             >
-              <div className="mb-4">
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  className="w-full h-48 sm:h-56 lg:h-64 object-cover rounded-lg transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              
-              <div className="px-1">
-                <div className="mb-3">
-                  <span className="text-sm font-inter text-black tracking-wide">
-                    {post.category}
-                  </span>
-                </div>
-                
-                <h2 className="text-lg sm:text-xl lg:text-2xl font-playfair font-medium text-black leading-tight mb-4 group-hover:text-[#B88E2F] transition-colors duration-300">
-                  {post.title}
-                </h2>
-                
-                <div className="flex items-center">
+              <article>
+                <div className="mb-4">
                   <img
-                    src={post.author.avatar}
-                    alt={post.author.name}
-                    className="w-10 h-10 lg:w-12 lg:h-12 rounded-full object-cover mr-3"
+                    src={post.image}
+                    alt={post.title}
+                    className="w-full h-48 sm:h-56 lg:h-64 object-cover rounded-lg transition-transform duration-300 group-hover:scale-105"
                   />
-                  <div>
-                    <h3 className="text-sm lg:text-base font-inter font-medium text-black">
-                      {post.author.name}
-                    </h3>
-                    <p className="text-xs lg:text-sm font-inter text-black">
-                      {post.date}
-                    </p>
+                </div>
+
+                <div className="px-1">
+                  <div className="mb-3">
+                    <span className="text-sm font-inter text-black tracking-wide">
+                      {post.category}
+                    </span>
+                  </div>
+
+                  <h2 className="text-lg sm:text-xl lg:text-2xl font-playfair font-medium text-black leading-tight mb-4 group-hover:text-[#B88E2F] transition-colors duration-300">
+                    {post.title}
+                  </h2>
+
+                  <div className="flex items-center">
+                    <img
+                      src={post.author.avatar}
+                      alt={post.author.name}
+                      className="w-10 h-10 lg:w-12 lg:h-12 rounded-full object-cover mr-3"
+                    />
+                    <div>
+                      <h3 className="text-sm lg:text-base font-inter font-medium text-black">
+                        {post.author.name}
+                      </h3>
+                      <p className="text-xs lg:text-sm font-inter text-black">
+                        {post.date}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </Link>
           ))}
         </div>
 

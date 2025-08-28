@@ -122,7 +122,7 @@ export default function Essence() {
           name: "Herb Sachets",
           image:
             "https://api.builder.io/api/v1/image/assets/TEMP/e19e63905a8162aec492fd90c43cb8eefdaedf1d?width=442",
-          link: "/herb-sachets",
+          link: "/herb-satchets",
         },
       ].map((category, index) => (
         <Link
