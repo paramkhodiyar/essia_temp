@@ -5,6 +5,7 @@ import { useCart } from '../../context/cart-context';
 
 const Navbar: React.FC = () => {
   const location = useLocation();
+  const { cartCount } = useCart();
 
   return (
     <header className="bg-white shadow-lg">
